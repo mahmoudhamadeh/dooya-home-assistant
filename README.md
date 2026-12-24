@@ -12,21 +12,25 @@ speaks the radio board's serial protocol. Home Assistant does the rest.
 
 ```mermaid
 flowchart TB
-    APPS[Google Home, Apple Home, Homey] <-->|Matter bridge| DL
+    APPS[Google Home, Apple Home, Homey] <-->|Matter bridge, optional| DL
     subgraph HA[Home Assistant]
       DL[Dooya Local integration<br/>one device per blind]
     end
     DL <-->|ESPHome API, Wi-Fi| E1
-    DL <-->|ESPHome API, Wi-Fi| E2
-    subgraph H1[Hub 1]
+    subgraph H1[Hub]
       E1[XIAO ESP32-C6<br/>dooya_j3 firmware] <-->|J3 serial| R1[Stock radio board]
     end
-    subgraph H2[Hub 2, optional]
-      E2[XIAO ESP32-C6<br/>dooya_j3 firmware] <-->|J3 serial| R2[Stock radio board]
-    end
     R1 <-->|433 MHz| B[Blinds]
-    R2 <-->|433 MHz| B
 ```
+
+**Start with one hub.** It has every blind feature: movement, pairing, limits, battery and alerts. A second hub is
+optional and adds range and a backup; see [Two controllers](docs/TWO_CONTROLLERS.md).
+
+| Stock radio board, green | Stock radio board, blue |
+| --- | --- |
+| <img src="docs/images/radio-board-green.jpg" width="380" alt="Green DD7006-RF radio board"> | <img src="docs/images/radio-board-blue.jpg" width="380" alt="Blue DD7002B-RF radio board"> |
+
+*Your Dooya hub contains one of these. Both work, with the same firmware.*
 
 ## Status
 
@@ -43,21 +47,22 @@ How this was checked is in [Validation](docs/VALIDATION.md).
 ## Features
 
 - **Open, close, stop, position and favorite**, with live position updates.
-- **Pairing from Home Assistant**, with a wizard for the name, the area and a second hub.
+- **Pairing from Home Assistant**, with a wizard for the name and area.
 - **Top, bottom and favorite limits** set from Home Assistant, confirmed by the motor.
 - **Telemetry the motor reports itself:** battery %, voltage, signal per hub, limit state, last seen.
 - **Problem alerts:** obstacle, power supply, motor fault, stops short, battery too low to open, pairing mismatch.
-- **One or two hubs per blind.** With two, commands use the better one and fail over to the other in seconds.
 - **Safe pairing:** a motor is linked to a blind only after its status proves it is the same motor.
 - **Stable identity:** a re-pair keeps the same device, entity IDs, history and Matter tile.
 - **Google Home, Apple Home and Homey** through a Matter bridge.
+- **Optional second hub:** commands use the better one and fail over to the other in seconds.
 
 ## Repository layout
 
 | Path | What it is |
 | --- | --- |
 | [`components/dooya_j3/`](components/dooya_j3) | ESPHome external component: the radio bridge (C++ and Python schema) |
-| [`esphome/dooya-controller.yaml`](esphome/dooya-controller.yaml) | Hub configuration (one file per hub, only the name differs) |
+| [`esphome/dooya-controller.yaml`](esphome/dooya-controller.yaml) | Hub configuration. All a single hub needs |
+| [`esphome/dooya-controller-2.yaml`](esphome/dooya-controller-2.yaml) | Optional second hub: same firmware, different name |
 | [`esphome/secrets.example.yaml`](esphome/secrets.example.yaml) | Template for the secrets the YAML expects |
 | [`custom_components/dooya_local/`](custom_components/dooya_local) | The Home Assistant integration |
 | [`hardware/controller-v5/`](hardware/controller-v5) | Carrier board: KiCad project, Gerbers, BOM, schematic, 3D-printed enclosure |
@@ -74,14 +79,15 @@ How this was checked is in [Validation](docs/VALIDATION.md).
 | [Protocol](docs/PROTOCOL.md) | The J3 serial protocol: framing, commands, replies, status bytes, error codes |
 | [Firmware](docs/FIRMWARE.md) | Inside `dooya_j3`: queue, retries, polling, limit setup, pairing, safety rules |
 | [Home Assistant](docs/HOME_ASSISTANT.md) | Entities, wizard, actions, alerts, Matter |
-| [Installation](docs/INSTALLATION.md) | Step by step: build, flash, install, pair, set limits, add a second hub |
+| [Installation](docs/INSTALLATION.md) | **Start here.** One hub, step by step: build, flash, install, pair, set limits |
+| [Two controllers](docs/TWO_CONTROLLERS.md) | Optional second hub: when it helps, what it adds, how to add it |
 | [Operations](docs/OPERATIONS.md) | Everyday tasks, updates, backups, troubleshooting, going back to stock |
 | [PC tools](docs/TOOLS.md) | Capturing and querying J3 from a PC |
 | [Validation](docs/VALIDATION.md) | What was tested, how, and the results |
 | [Roadmap](docs/ROADMAP.md) | What is planned, and what is still unknown |
 | [Changelog](docs/CHANGELOG.md) | How the project got here |
 
-## Quick start
+## Quick start (one hub)
 
 1. Take the radio board out of a stock Dooya hub and build the hub in [Hardware](docs/HARDWARE.md).
 2. Flash [`esphome/dooya-controller.yaml`](esphome/dooya-controller.yaml) and add the hub to Home Assistant through
@@ -89,7 +95,8 @@ How this was checked is in [Validation](docs/VALIDATION.md).
 3. Copy `custom_components/dooya_local` to `/config/custom_components/`, restart, and add **Dooya Local**.
 4. Open **Dooya Local → Configure → Pair a new blind** and press **P twice** on the blind's remote.
 
-Full steps, with the checks for each one, are in [Installation](docs/INSTALLATION.md).
+Full steps, with the checks for each one, are in [Installation](docs/INSTALLATION.md). To add another hub later, see
+[Two controllers](docs/TWO_CONTROLLERS.md).
 
 ## Compatibility
 

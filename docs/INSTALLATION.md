@@ -1,6 +1,7 @@
 # Installation
 
-Build and test one hub with one blind first. Move the rest over once it works.
+This builds **one hub**, which is all most homes need. Test it with one blind first, and move the rest over once it
+works. A second hub can be added at any time; see [Two controllers](TWO_CONTROLLERS.md).
 
 ## 1. Before you start
 
@@ -20,6 +21,11 @@ Build and test one hub with one blind first. Move the rest over once it works.
    [Hardware](HARDWARE.md#wiring) by hand.
 3. Connect the 433 MHz antenna.
 
+> [!CAUTION]
+> Fit the **green** radio board with its components **up**, and the **blue** one with its components **down**. Their
+> pinouts are opposite. See the labelled photos in
+> [Fitting the radio board](HARDWARE.md#fitting-the-radio-board), and check with a meter before powering up.
+
 ## 3. Flash the firmware
 
 1. Copy these into your ESPHome folder (`/config/esphome/` with the add-on):
@@ -27,11 +33,12 @@ Build and test one hub with one blind first. Move the rest over once it works.
    | From this repository | To |
    | --- | --- |
    | `components/dooya_j3/` | `my_components/dooya_j3/` |
-   | `esphome/dooya-controller.yaml` | `dooya-controller-1.yaml` |
+   | `esphome/dooya-controller.yaml` | `dooya-controller.yaml` |
 
 2. Add the entries of [`secrets.example.yaml`](../esphome/secrets.example.yaml) to your `secrets.yaml` and fill them
    in. Generate the API key [on this page](https://esphome.io/components/api).
-3. Set `name` and `friendly_name`. Use a name like `dooya-controller-1`: Dooya Local shows it as "controller 1".
+3. Keep the name `dooya-controller-1`, or set your own. Dooya Local shows this one as "controller 1". The same firmware
+   works with the green and the blue radio board.
 4. If an external Wi-Fi antenna is plugged in, set `wifi_external_antenna: ALWAYS_ON`.
 5. Flash over USB-C the first time. Later updates go over Wi-Fi.
 
@@ -74,29 +81,16 @@ Skip this if the blind already stops in the right places. The motor keeps its li
 
 **Check:** **Limits** shows *Set*, and the blind stops by itself at both ends.
 
-## 8. Add a second hub (optional)
-
-Use a second hub to cover a larger house, to have a backup, or both.
-
-1. Build it the same way. Copy the YAML to `dooya-controller-2.yaml` and change `name` and `friendly_name`.
-2. Add it to ESPHome as in step 4.
-3. **Add integration → Dooya Local** again with its name. It joins the existing entry.
-4. For each blind that should use both hubs, press **Pair with another controller** on the blind's page, then **P twice**
-   on **that blind's** remote. New blinds are offered this in the wizard.
-5. When done, run the **Dooya Local: Check routes** action. Every blind should say `same motor`.
-
-A blind may also use only one of the hubs. Mixing both ways is fine.
-
-## 9. Matter (optional)
+## 8. Matter (optional)
 
 Expose the blinds' **cover** entities through a Matter bridge; see
 [Home Assistant](HOME_ASSISTANT.md#google-home-apple-home-and-homey).
 
-## 10. Acceptance checks
+## 9. Acceptance checks
 
 - [ ] Every blind opens and closes fully, stops on command and reaches 50 %.
 - [ ] **Limits** is *Set* for every blind.
 - [ ] No alert is on, and **Pairing mismatch** is OK on every hub.
-- [ ] Signal is better than about -70 dBm on the hub in use.
-- [ ] With two hubs: **Check routes** says `same motor` for all, and a blind still moves with one hub unplugged.
+- [ ] Signal is better than about -70 dBm. If some blinds are weaker, see
+      [Do you need a second one?](TWO_CONTROLLERS.md#do-you-need-a-second-one)
 - [ ] After a Home Assistant restart, all blinds come back with the right position.

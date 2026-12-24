@@ -56,6 +56,8 @@ So a second hub, or a re-pair that ends in a new radio ID, never creates a new d
 
 ## Routing and failover
 
+This matters only with [two controllers](TWO_CONTROLLERS.md).
+
 A blind paired with one hub uses that hub. With two, Dooya Local ranks them for every command:
 
 1. online first;

@@ -5,7 +5,7 @@
 # Wiring (V5): D4/GPIO22 -> J3 RX, D5/GPIO23 <- J3 TX, 3V3 -> J_3V3 -> J3 +3.3V, GND.
 # J_3V3 must be closed (jumper fitted). J_SLP open.
 #
-# Second hub: copy this file and change `name` and `friendly_name`. Nothing else differs.
+# This one file is all a single hub needs, with either radio board. For a second hub, add dooya-controller-2.yaml.
 
 substitutions:
   name: dooya-controller-1

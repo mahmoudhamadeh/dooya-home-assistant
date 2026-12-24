@@ -1,0 +1,12 @@
+# Second Dooya hub (optional). Same firmware as the first: only the name differs, so everything else comes from
+# dooya-controller.yaml. Keep both files in the same ESPHome folder.
+# See docs/TWO_CONTROLLERS.md.
+
+substitutions:
+  name: dooya-controller-2
+  friendly_name: Dooya Controller 2
+  # This hub's own Wi-Fi antenna: ALWAYS_ON only when an external U.FL antenna is plugged in.
+  wifi_external_antenna: ALWAYS_OFF
+
+packages:
+  hub: !include dooya-controller.yaml

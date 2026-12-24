@@ -17,11 +17,28 @@ firmware and is not modified.
 | Firmware reply | `B34` | `B34` |
 | Status | Validated | Validated |
 
-Both speak the same protocol and run the same hub firmware from this repository.
+| Green: DD7006-RF | Blue: DD7002B-RF |
+| --- | --- |
+| <img src="images/radio-board-green.jpg" width="400" alt="Green DD7006-RF radio board, component side, J3 on the left"> | <img src="images/radio-board-blue.jpg" width="400" alt="Blue DD7002B-RF radio board, component side, 6-pin header on the left"> |
 
-<img src="images/j3-header.jpg" width="380" alt="J3 header on the green radio board, labelled ANT, GND, 3.3V, RX, TX, SLEEP">
+Either one works. Both speak the same protocol and use the same hub firmware from this repository.
 
-*The `J3` header. `SLEEP` is pin 1, the square pad.*
+### Fitting the radio board
+
+> [!CAUTION]
+> The two boards have **opposite pinouts**, so they are fitted opposite ways up. The wrong way up puts 3.3 V on the
+> wrong pin.
+
+| | Green: DD7006-RF | Blue: DD7002B-RF |
+| --- | --- | --- |
+| **Fit it with** | **Components facing up** | **Components facing down** |
+| `J3` seen from the component side, header on the left | <img src="images/j3-pinout-green.jpg" width="360" alt="Green board, top to bottom: 1 SLEEP (square pad), 2 TX, 3 RX, 4 +3.3V, 5 GND, 6 ANT"> | <img src="images/j3-pinout-blue.jpg" width="360" alt="Blue board, top to bottom: 6 ANT, 5 GND, 4 +3.3V, 3 RX, 2 TX, 1 SLEEP (square pad)"> |
+| Order, top to bottom | SLEEP, TX, RX, +3.3V, GND, ANT | ANT, GND, +3.3V, RX, TX, SLEEP |
+
+On both boards pin 1 (`SLEEP`) is the square pad, and it goes in the square pad of `J3` on the carrier board.
+
+Before powering up, use a meter to check that `GND` on `J3` reaches the radio board's ground, and that `+3.3V` and
+`GND` are not shorted. With the blue board, also check that no component touches the carrier board.
 
 > [!NOTE]
 > Keep the stock main board. Putting the radio board back on it returns the hub to stock
@@ -110,4 +127,4 @@ Signal is shown per blind and per hub in Home Assistant.
 | --- | --- |
 | -40 to -70 dBm | Reliable |
 | -70 to -88 dBm | Still worked in tests, with no missed replies |
-| Weaker | Move the hub, or add a second one |
+| Weaker | Move the hub, or [add a second one](TWO_CONTROLLERS.md) |

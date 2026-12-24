@@ -16,7 +16,7 @@ jobs:
       - name: Prepare a build folder with throwaway secrets
         run: |
           mkdir build
-          cp esphome/dooya-controller.yaml build/
+          cp esphome/dooya-controller*.yaml build/
           ln -s ../components build/my_components
           {
             echo 'wifi_ssid: "ci"'
@@ -26,4 +26,4 @@ jobs:
             echo "dooya_api_key: \"$(openssl rand -base64 32)\""
           } > build/secrets.yaml
       - name: Compile
-        run: esphome compile build/dooya-controller.yaml
+        run: esphome compile build/dooya-controller.yaml build/dooya-controller-2.yaml

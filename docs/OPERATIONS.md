@@ -19,7 +19,7 @@
 
 | Symptom | Likely cause and fix |
 | --- | --- |
-| **Radio board firmware** stays empty | TX and RX swapped, `J_3V3` jumper missing, or the radio board not seated |
+| **Radio board firmware** stays empty | TX and RX swapped, `J_3V3` jumper missing, or the radio board not seated or the [wrong way up](HARDWARE.md#fitting-the-radio-board) |
 | LED blinks once a second | No Wi-Fi. If the U.FL antenna is not plugged in, `wifi_external_antenna` must be `ALWAYS_OFF` |
 | LED blinks double | Wi-Fi works, Home Assistant is not connected |
 | Hub online, but no blinds or updates | **Allow the device to perform Home Assistant actions** is off in the ESPHome options |

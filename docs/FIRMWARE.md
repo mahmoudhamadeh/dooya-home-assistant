@@ -114,4 +114,5 @@ dooya_j3:
           data: !lambda return data;
 ```
 
-The complete file is [`esphome/dooya-controller.yaml`](../esphome/dooya-controller.yaml).
+The complete file is [`esphome/dooya-controller.yaml`](../esphome/dooya-controller.yaml). A second hub uses the same
+firmware through [`esphome/dooya-controller-2.yaml`](../esphome/dooya-controller-2.yaml), which changes only the name.

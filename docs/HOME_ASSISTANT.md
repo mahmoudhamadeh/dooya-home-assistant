@@ -18,7 +18,7 @@ however many hubs you have.
 | Write preferred position | Button | Save the favorite here |
 | **Pairing** | | |
 | Re-pair this blind | Button | For a blind that stopped answering |
-| Pair with another controller | Button | Add a second hub |
+| Pair with another controller | Button | Add a second hub. Only with two or more hubs |
 | **Diagnostics** | | |
 | Radio ID | Sensor | Every hub's ID for this blind. Attributes: signal, misses, last reply, hub in use, last pairing result |
 | RF signal | Sensor | Signal on the hub in use; both hubs in the attributes |
@@ -45,7 +45,7 @@ Each hub also has a **Pairing mismatch** alert. It lists blinds Home Assistant k
 ### Pair a new blind
 
 Choose a hub, press **P twice** on the blind's remote, then give it a name and area. The wizard then offers to pair the
-same blind with your other hub.
+same blind with your other hub, if you have [two](TWO_CONTROLLERS.md).
 
 - If the motor is already paired with that hub, the wizard says which blind it is and changes nothing.
 - A motor without limits, such as one just factory reset, must have them set before a second hub can be added.

@@ -75,4 +75,4 @@ python tests/test_pairing_logic.py
 | Limits required before a second hub | 2 |
 
 The stand-in is strict where Home Assistant is: it fails if a timer would run outside the event loop. GitHub runs these
-tests and a full ESPHome compile of the hub configuration on every push.
+tests and a full ESPHome compile of both hub configurations on every push.

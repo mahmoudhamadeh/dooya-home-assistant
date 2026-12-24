@@ -35,7 +35,9 @@ Upload the Gerber zip as it is.
 1. Solder `R1`, `C1` and `C2`. `C2` is polarised: **+** goes to the square pad.
 2. Solder the jumpers and `J_DBG`, then the SMA connector.
 3. Solder the XIAO on its headers, **USB-C toward the bottom edge**.
-4. Solder the radio board into `J3`, **components up**, with `SLEEP` in the square pad.
+4. Solder the radio board into `J3` with its square pad (`SLEEP`) in the square pad: **green board components up, blue
+   board components down**. See the labelled photos in
+   [Fitting the radio board](../../docs/HARDWARE.md#fitting-the-radio-board).
 5. Fit the jumper on `J_3V3`. Leave `J_SLP` open and `J_5V` empty.
 6. Before powering it, check that +3.3 V and GND are not shorted.
 
