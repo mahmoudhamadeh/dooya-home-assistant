@@ -133,6 +133,27 @@ blinds or set limits.
 This is an independent hobby project, not affiliated with or endorsed by Dooya or any blind brand. It talks to the
 radio board through the serial port the stock hub uses, and contains no vendor firmware. Use at your own risk.
 
+## Credits
+
+Thank you to the people whose work made this easier:
+
+| Project | How it helped |
+| --- | --- |
+| [motion-blinds](https://github.com/starkillerOG/motion-blinds) by starkillerOG, and Home Assistant's [Motionblinds integration](https://www.home-assistant.io/integrations/motion_blinds/) | Showed that these hubs can be controlled locally. We used it to move blinds through the stock hub while listening to `J3`, and to check our position and signal readings |
+| The people in [motion-blinds issue 33](https://github.com/starkillerOG/motion-blinds/issues/33) | Background on the favorite position, with links to integration documents for these hubs |
+| Dooya's *Connector Bridge RS485 Interface* document | A close relative of the `J3` protocol. The meanings of the error codes come from it |
+| [ESPHome](https://esphome.io) and [Home Assistant](https://www.home-assistant.io) | Everything here runs on them |
+| [Home-Assistant-Matter-Hub](https://github.com/riddix/home-assistant-matter-hub) by RiDDiX, continuing [t0bst4r](https://github.com/t0bst4r/home-assistant-matter-hub)'s work | Brings the blinds to Google Home, Apple Home and Homey |
+| [debugprobe](https://github.com/raspberrypi/debugprobe) by Raspberry Pi | Turns a Raspberry Pi Pico into a serial adapter for `J3` |
+| [KiCad](https://www.kicad.org), [build123d](https://github.com/gumyr/build123d) and [OpenSCAD](https://openscad.org) | The carrier board and the case |
+
+Also worth a look if your motors are wired with **RS-485** instead of 433 MHz:
+[esp-iot-curtains](https://github.com/dev-lab/esp-iot-curtains) and
+[dooya-rs485](https://github.com/shbmx/dooya-rs485). They use a different protocol from this project.
+
+The firmware and the integration were written for this project and contain no code from the blind projects above. All
+names and trademarks belong to their owners.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
