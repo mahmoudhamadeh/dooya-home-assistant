@@ -8,6 +8,9 @@ recognise yours and get the right part out of it.
 
 *A stock DD7006. The brand's logo, if any, may differ.*
 
+The DD7002B looks different: a taller white case with curved sides, two keyhole slots on the back for wall mounting, and
+a label there that says `Model:DD7002B`.
+
 ## Which hub do you have?
 
 Go by the **model number on the label**, not the brand. One brand may sell several different hubs.

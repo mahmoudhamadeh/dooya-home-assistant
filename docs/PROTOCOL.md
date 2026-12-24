@@ -2,7 +2,8 @@
 
 The protocol between a Dooya hub's main board and its radio board. It is short ASCII, with no checksum, key or session.
 It was worked out from the stock hub's own J3 traffic and then confirmed by driving the radio board from our own
-controller. Error-code names follow Dooya's published RS485 document for the Connector Bridge, which uses the same
+controller. Error-code names follow Dooya's [RS485 document](https://github.com/Paul-McGowan/ConnectorBridge)
+for the Connector Bridge, which uses the same
 frame family.
 
 Everything here was observed on radio boards with firmware `B34`. Items marked *(inferred)* fit all observations but
