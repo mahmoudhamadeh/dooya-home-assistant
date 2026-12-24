@@ -1,0 +1,185 @@
+# Dooya blind hub: Seeed XIAO ESP32-C6 driving a stock Dooya radio board (DD7006-RF or DD7002B-RF) over J3.
+# Radio bridge: no blind entities here. Home Assistant's dooya_local integration creates one device per
+# blind from the esphome.dooya events below. Local only (ESPHome API, no cloud).
+#
+# Wiring (V5): D4/GPIO22 -> J3 RX, D5/GPIO23 <- J3 TX, 3V3 -> J_3V3 -> J3 +3.3V, GND.
+# J_3V3 must be closed (jumper fitted). J_SLP open.
+#
+# Second hub: copy this file and change `name` and `friendly_name`. Nothing else differs.
+
+substitutions:
+  name: dooya-controller-1
+  friendly_name: Dooya Controller 1
+  # Wi-Fi antenna: OFF = built-in ceramic antenna, ON = external U.FL antenna.
+  # Only switch to ON when a U.FL antenna is actually plugged in.
+  wifi_external_antenna: ALWAYS_OFF
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  variant: esp32c6
+  board: esp32-c6-devkitc-1
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+
+external_components:
+  - source:
+      type: local
+      path: my_components   # copy components/dooya_j3 to <config>/my_components/dooya_j3
+
+logger:
+  level: DEBUG
+  hardware_uart: USB_SERIAL_JTAG   # logs over the XIAO's USB-C, keeps UART0 pins quiet
+
+api:
+  encryption:
+    key: !secret dooya_api_key
+  # Checked commands for the dooya_local integration (HA action names: esphome.<name>_<action>).
+  actions:
+    - action: move
+      variables: {alias: string, position: int}   # position: 100 = open, 0 = closed
+      then:
+        - lambda: id(radio).move(alias.str(), position);
+    - action: stop
+      variables: {alias: string}
+      then:
+        - lambda: id(radio).stop(alias.str());
+    - action: favorite
+      variables: {alias: string}
+      then:
+        - lambda: id(radio).favorite(alias.str());
+    - action: limit
+      # step: adjust_upper | adjust_lower | step_up | step_down | nudge_up | nudge_down | save | save_favorite
+      variables: {alias: string, step: string}
+      then:
+        - lambda: id(radio).limit(alias.str(), step.str());
+    - action: poll
+      variables: {alias: string}
+      then:
+        - lambda: id(radio).poll(alias.str());
+    - action: set_standby
+      # A blind paired with more than one controller: true on the controllers HA is not using for it.
+      variables: {alias: string, standby: bool}
+      then:
+        - lambda: id(radio).set_standby(alias.str(), standby);
+    - action: pair
+      variables: {seconds: int}
+      then:
+        - lambda: id(radio).start_pairing(std::max<int>(10, std::min<int>(300, seconds)) * 1000);
+    - action: stop_pairing
+      then:
+        - lambda: id(radio).stop_pairing();
+    - action: add_blind
+      variables: {alias: string}
+      then:
+        - lambda: if (id(radio).add_alias(alias.str())) id(radio).report_all();
+    - action: delete_blind
+      variables: {alias: string, confirm_alias: string}
+      then:
+        - lambda: id(radio).delete_blind(alias.str(), confirm_alias.str());
+    - action: report
+      then:
+        - lambda: id(radio).report_all();
+  on_client_connected:
+    - lambda: id(radio).report_all();
+
+ota:
+  - platform: esphome
+    password: !secret dooya_ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "${name} fallback"
+    password: !secret dooya_fallback_password
+
+captive_portal:
+
+# Status page and live log at http://<name>.local/. It has no login: anyone on your network can open it and
+# press its buttons (pair, restart). Add `auth:` or remove this block if that matters to you.
+web_server:
+  port: 80
+
+# XIAO ESP32-C6 RF switch: GPIO3 low = switch powered, GPIO14 selects the antenna.
+switch:
+  - platform: gpio
+    id: wifi_rf_switch_power
+    pin: GPIO3
+    restore_mode: ALWAYS_OFF
+    internal: true
+  - platform: gpio
+    id: wifi_antenna_select
+    pin: GPIO14
+    restore_mode: ${wifi_external_antenna}
+    internal: true
+
+# XIAO user LED (GPIO15, lights when pulled low). Patterns are set by dooya_j3, see status_led below.
+output:
+  - platform: gpio
+    id: status_led_out
+    pin:
+      number: GPIO15
+      inverted: true
+
+uart:
+  id: j3_uart
+  tx_pin: GPIO22   # D4 -> J3 RX
+  rx_pin: GPIO23   # D5 <- J3 TX
+  baud_rate: 115200
+  rx_buffer_size: 512
+
+dooya_j3:
+  id: radio
+  uart_id: j3_uart
+  poll_interval: 10min
+  radio_version:
+    name: Radio board firmware
+  last_frame:
+    name: Last J3 frame
+    disabled_by_default: true
+  pairing_result:
+    name: Pairing status
+  # fast blink = pairing, 1 Hz = no Wi-Fi, double blink = no Home Assistant,
+  # short flash = J3 frame sent/received, 120 ms blip every 3 s = all good
+  status_led: status_led_out
+  on_event:
+    - homeassistant.event:
+        event: esphome.dooya
+        data:
+          controller: ${name}
+          type: !lambda return type;
+          alias: !lambda return alias;
+          data: !lambda return data;
+
+button:
+  - platform: template
+    name: Pair new blind
+    icon: mdi:link-plus
+    entity_category: config
+    on_press:
+      - dooya_j3.start_pairing:
+          duration: 60s
+  - platform: template
+    name: Stop pairing
+    icon: mdi:link-off
+    entity_category: config
+    on_press:
+      - dooya_j3.stop_pairing:
+  - platform: restart
+    name: Restart
+    entity_category: config
+
+sensor:
+  - platform: wifi_signal
+    name: Wi-Fi signal
+    entity_category: diagnostic
+
+text_sensor:
+  - platform: uptime
+    name: Uptime
+    entity_category: diagnostic
+    icon: mdi:timer-outline

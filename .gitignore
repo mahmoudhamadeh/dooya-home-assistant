@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.esphome/
+secrets.yaml
+*.kicad_prl
+*-backups/
+.DS_Store
+# Never commit dumps or captures of a stock hub: they hold its cloud certificate and token
+*.bin
+*.jsonl

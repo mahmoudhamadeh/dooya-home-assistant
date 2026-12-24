@@ -1,0 +1,62 @@
+pair:
+  fields:
+    controller:
+      selector:
+        text:
+    seconds:
+      default: 60
+      selector:
+        number:
+          min: 10
+          max: 300
+          unit_of_measurement: s
+
+add_blind:
+  fields:
+    controller:
+      selector:
+        text:
+    alias:
+      required: true
+      selector:
+        text:
+
+link_radio_id:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          integration: dooya_local
+          domain: cover
+    controller:
+      required: true
+      selector:
+        text:
+    alias:
+      required: true
+      selector:
+        text:
+    before_adding_controller:
+      default: false
+      selector:
+        boolean:
+
+unlink_radio_id:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          integration: dooya_local
+          domain: cover
+    controller:
+      required: true
+      selector:
+        text:
+    unpair:
+      default: false
+      selector:
+        boolean:
+
+check_routes:

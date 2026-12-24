@@ -1,0 +1,259 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Dooya controller",
+        "description": "Enter the ESPHome device name of the radio bridge (as in its YAML `name:`). It must already be added to Home Assistant through the ESPHome integration, with \"Allow the device to perform Home Assistant actions\" turned on. If a Dooya controller is already set up, this one joins it: blinds paired with both controllers stay one blind (backup), and blinds paired only with it are added next to the others (zone).",
+        "data": {
+          "node": "ESPHome device name"
+        }
+      }
+    },
+    "error": {
+      "no_bridge": "No Dooya radio bridge with that name is connected through ESPHome (its 'report' action was not found)."
+    },
+    "abort": {
+      "already_configured": "This controller is already set up.",
+      "controller_added": "{node} was added to your Dooya controllers. Blinds paired with it now appear here; use a blind's \"Pair with another controller\" button to give it a backup route."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery_voltage": {
+        "name": "Battery voltage"
+      },
+      "rf_signal": {
+        "name": "RF signal"
+      },
+      "last_seen": {
+        "name": "Last seen"
+      },
+      "limits": {
+        "name": "Limits",
+        "state": {
+          "set": "Set",
+          "adjusting_top": "Adjusting top",
+          "adjusting_bottom": "Adjusting bottom",
+          "top_missing": "Top missing",
+          "bottom_missing": "Bottom missing",
+          "not_set": "Not set"
+        }
+      },
+      "missed_replies": {
+        "name": "Missed replies"
+      },
+      "radio_id": {
+        "name": "Radio ID"
+      }
+    },
+    "binary_sensor": {
+      "pairing_mismatch": {
+        "name": "Pairing mismatch"
+      },
+      "obstacle": {
+        "name": "Obstacle"
+      },
+      "power": {
+        "name": "Power supply"
+      },
+      "motor_fault": {
+        "name": "Motor fault"
+      },
+      "stops_short": {
+        "name": "Stops short"
+      },
+      "battery_low": {
+        "name": "Battery too low to open"
+      }
+    },
+    "button": {
+      "favorite": {
+        "name": "Favorite"
+      },
+      "adjust_top": {
+        "name": "Adjust top limits"
+      },
+      "adjust_bottom": {
+        "name": "Adjust bottom limits"
+      },
+      "nudge_up": {
+        "name": "Up nudge"
+      },
+      "step_up": {
+        "name": "Up step"
+      },
+      "step_down": {
+        "name": "Down step"
+      },
+      "nudge_down": {
+        "name": "Down nudge"
+      },
+      "save_limit": {
+        "name": "Write limits"
+      },
+      "save_favorite": {
+        "name": "Write preferred position"
+      },
+      "repair": {
+        "name": "Re-pair this blind"
+      },
+      "add_controller": {
+        "name": "Pair with another controller"
+      }
+    },
+    "select": {
+      "preferred_controller": {
+        "name": "Controller"
+      }
+    }
+  },
+  "services": {
+    "pair": {
+      "name": "Pair new blind",
+      "description": "Start pairing on a Dooya controller. Then press P twice on the blind's remote (or the motor button).",
+      "fields": {
+        "controller": {
+          "name": "Controller",
+          "description": "ESPHome device name. Optional when there is only one."
+        },
+        "seconds": {
+          "name": "Seconds",
+          "description": "How long to wait for the blind (10-300)."
+        }
+      }
+    },
+    "add_blind": {
+      "name": "Add existing blind",
+      "description": "Add a blind that is already paired on the radio board, by its 3-character alias.",
+      "fields": {
+        "controller": {
+          "name": "Controller",
+          "description": "ESPHome device name. Optional when there is only one."
+        },
+        "alias": {
+          "name": "Alias",
+          "description": "3-character alias, e.g. PLK."
+        }
+      }
+    },
+    "link_radio_id": {
+      "name": "Link radio ID",
+      "description": "Tell Dooya Local that a radio ID on a controller is this blind (the same motor, paired with that controller too). A separate blind created for that radio ID is merged in.",
+      "fields": {
+        "entity_id": {
+          "name": "Blind",
+          "description": "The blind's cover entity."
+        },
+        "controller": {
+          "name": "Controller",
+          "description": "ESPHome device name, e.g. dooya-controller-2."
+        },
+        "alias": {
+          "name": "Radio ID",
+          "description": "3 characters, e.g. MUP."
+        },
+        "before_adding_controller": {
+          "name": "Before adding the controller",
+          "description": "Allow a controller that is not added to Dooya Local yet (so the blind is not created twice when it is)."
+        }
+      }
+    },
+    "unlink_radio_id": {
+      "name": "Unlink radio ID",
+      "description": "Stop using a controller for this blind.",
+      "fields": {
+        "entity_id": {
+          "name": "Blind",
+          "description": "The blind's cover entity."
+        },
+        "controller": {
+          "name": "Controller",
+          "description": "ESPHome device name."
+        },
+        "unpair": {
+          "name": "Also unpair",
+          "description": "Also delete the radio ID from that controller's radio board."
+        }
+      }
+    },
+    "check_routes": {
+      "name": "Check routes",
+      "description": "Read every blind paired with more than one controller through each of them, and report whether each pair of radio IDs is really the same motor. Waits until every route has answered (asks silent ones again after 20 s); takes 20-45 s."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Dooya Local",
+        "menu_options": {
+          "pair": "Pair a new blind",
+          "merge": "Merge two blinds (one motor)"
+        }
+      },
+      "name_blind": {
+        "title": "Blind paired",
+        "description": "Radio alias **{alias}** ({model}). Give it a name and an area. Its entity IDs are renamed to match.",
+        "data": {
+          "name": "Name",
+          "area": "Area"
+        }
+      },
+      "already_paired": {
+        "title": "Already paired",
+        "description": "Already paired as **{name}**, {controller} (radio ID {alias}). Nothing was changed. If you meant a new blind, check whose remote you pressed P on.\n\nClick **Submit** to pair {name} with another controller, or close this dialog."
+      },
+      "more": {
+        "title": "Pair with another controller?",
+        "description": "**{name}** is paired with {paired}. Pairing it with another controller too gives it a backup route.\n\nIf you choose a controller: click **Submit**, then press **P twice** on **the same blind's remote** again. Before linking, Home Assistant checks that the motor that answers is this blind.",
+        "data": {
+          "next": "Next"
+        }
+      },
+      "added": {
+        "title": "Result",
+        "description": "{result}\n\nClick **Submit** to continue."
+      },
+      "limits_first": {
+        "title": "Set the limits first",
+        "description": "**{name}** has no top or bottom limit yet (a factory-reset motor starts in limit setup). A motor without limits doesn't pair a second controller.\n\nOn the blind's device page: **Adjust top limits** → move it with the step and nudge buttons → **Write limits**, then the same for the bottom. After that, press **Pair with another controller** there.\n\nClick **Submit** to finish."
+      },
+      "pair": {
+        "title": "Pair a new blind",
+        "description": "Click **Submit**, then within 90 seconds press **P twice** on the blind's remote (or its motor button). The controller's LED blinks fast while it listens. After naming the blind you can pair it with your other controllers in the same session.",
+        "data": {
+          "controller": "Controller"
+        }
+      },
+      "merge": {
+        "title": "Merge two blinds",
+        "description": "Use this when one motor ended up as two blinds in Home Assistant, for example after a second-controller pairing was kept apart. The blind you **keep** keeps its name, history, area and Matter tile; the other one's radio IDs are moved into it and its device is removed.\n\nHome Assistant reads both through their controllers first and only merges if they are the same motor. Nothing is sent to the motors or re-paired.",
+        "data": {
+          "keep": "Keep this blind",
+          "merge": "Merge this blind into it"
+        }
+      },
+      "merge_unconfirmed": {
+        "title": "Could not check",
+        "description": "Home Assistant could not compare **{keep}** and **{merge}**: {detail}.\n\nMake sure both blinds are still and in range, and try again. Only tick the box if you are sure they are the same motor (for example, both move together).",
+        "data": {
+          "merge_anyway": "Merge anyway"
+        }
+      }
+    },
+    "progress": {
+      "pairing": "Controller is listening... press **P twice** on the blind's remote now (or its motor button).",
+      "answered": "Blind **{alias}** answered! Reading its details...",
+      "adding": "{controller} is listening... press **P twice** on **this blind's** remote now. When a motor answers, Home Assistant reads it through both controllers to make sure it is the same blind (usually a few seconds; up to 90 s if the motor is slow to answer after pairing).",
+      "merge_checking": "Reading **{keep}** and **{merge}** through their controllers to check they are the same motor (up to 45 s). Keep both blinds still."
+    },
+    "abort": {
+      "pair_timeout": "No blind answered. Check that it is in range, then try again.",
+      "merged": "Merged **{merge}** into **{keep}** ({detail}). The other device was removed.",
+      "merge_refused": "Not merged: **{keep}** and **{merge}** are different motors ({detail}). If both really belong to one blind, re-pair it instead.",
+      "merge_cancelled": "Nothing was merged."
+    },
+    "error": {
+      "merge_conflict": "Can't merge: {why}."
+    }
+  }
+}

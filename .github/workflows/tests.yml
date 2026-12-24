@@ -1,0 +1,18 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  integration-logic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pairing, merge, battery and limit rules
+        run: python tests/test_pairing_logic.py
+      - name: Everything compiles
+        run: python -m compileall -q custom_components components tools tests

@@ -1,0 +1,14 @@
+Designator,Qty,Value / Part,Package / Pitch,Drill (mm),Recommended MPN / Source,Notes
+U1,1,Seeed Studio XIAO ESP32-C6,2x 1x7 2.54mm THT headers,1.00 PTH,Seeed 113991254,Mount rot 180 deg (USB-C bottom; 5V=bottom-left Pin 14)
+J3,1,DD7006-RF V1.1 (39x19mm),1x6 2.00mm pin header,0.85 PTH,Standard 2.0mm breakaway header,"Mount rot 180 deg, components UP; Pin 1=SLP (square)"
+J_ANT,1,50-ohm Right-Angle SMA Female,5.10x5.10mm 5-pin THT,1.40 / 1.50 PTH,TE Connectivity / Linx CONSMA002-L-G,"Centered top edge Y=61.80mm; case D-hole Ø6.50mm, 6.00mm flat"
+J_3V3,1,1x2 3.3V Current-Measure Jumper,1x2 2.54mm THT + shunt cap,1.00 PTH,Standard 2.54mm header + jumper cap,Normally CLOSED; pull cap to measure RF board current
+J_SLP,1,1x2 Sleep/Wake Jumper (D3->SLP),1x2 2.54mm THT + shunt cap,1.00 PTH,Standard 2.54mm header + jumper cap,Normally OPEN; close to drive J3 SLP from U1 D3 (GPIO21)
+J_5V,1,1x2 External 5V / GND Input,1x2 2.54mm THT,1.00 PTH,Standard 2.54mm header / JST-XH,"Pin 1 (sq)=5V (to U1 Pin 14), Pin 2=GND. NEVER use with USB-C!"
+J_DBG,1,1x3 UART Debug Header,1x3 2.54mm THT,1.00 PTH,Standard 2.54mm header,"Pin 1 (sq)=GND, Pin 2=J3_TX (D5), Pin 3=J3_RX (D4)"
+R1,1,10 kOhm 1% 1/4W Pull-up,Axial THT 7.62mm (0.3in),0.80 PTH,Yageo MFR-25FBF52-10K,Between +3V3_RF and CMD_TX (J3 RX)
+C1,1,100 nF 50V X7R Ceramic Bypass,Radial MLCC THT 2.54mm,0.80 PTH,KEMET C315C104K5R5TA,HF RF decoupling next to J3 Pins 4-5
+C2,1,100 uF 16V Low-ESR Electrolytic,"Radial Ø5.0mm, 2.00mm",0.80 PTH,Panasonic EEU-FR1C101,Bulk TX current reservoir; Pin 1 (+) square pad
+TP_CP,1,Counterpoise Solder Pad (GND),Single PTH pad Ø2.40mm,1.30 PTH,20-22 AWG insulated wire (16.5cm),Optional 433 MHz counterpoise; loop through SR_CP first
+SR_CP,1,Counterpoise Strain-Relief Hole,NPTH loop hole (4.5mm left),2.40 NPTH,PCB mechanical feature,Passes 20-22 AWG wire jacket; 3.40mm Cu keepout
+H1-H4,4,M3 Mounting Holes,58.0 x 58.0mm pitch,3.20 NPTH,PCB mechanical feature,6.00mm copper keepout around each hole

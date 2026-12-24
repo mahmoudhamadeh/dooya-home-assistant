@@ -1,0 +1,119 @@
+# Dooya blinds in Home Assistant, fully local
+
+Local Home Assistant control of **Dooya two-way 433 MHz blinds** (sold as SmartWings and other brands) **without the
+vendor app or cloud**, including the two things the stock hub only does through its app: **pairing** and **setting
+limits**.
+
+It reuses the stock hub's own radio board, untouched. A small ESP32 takes the place of the hub's main board and
+speaks the radio board's serial protocol. Home Assistant does the rest.
+
+- **Radio hub:** a Seeed XIAO ESP32-C6 running ESPHome, wired to the stock radio board's `J3` header.
+- **Dooya Local:** a Home Assistant integration that makes one device per blind, however many hubs reach it.
+
+```mermaid
+flowchart TB
+    APPS[Google Home, Apple Home, Homey] <-->|Matter bridge| DL
+    subgraph HA[Home Assistant]
+      DL[Dooya Local integration<br/>one device per blind]
+    end
+    DL <-->|ESPHome API, Wi-Fi| E1
+    DL <-->|ESPHome API, Wi-Fi| E2
+    subgraph H1[Hub 1]
+      E1[XIAO ESP32-C6<br/>dooya_j3 firmware] <-->|J3 serial| R1[Stock radio board]
+    end
+    subgraph H2[Hub 2, optional]
+      E2[XIAO ESP32-C6<br/>dooya_j3 firmware] <-->|J3 serial| R2[Stock radio board]
+    end
+    R1 <-->|433 MHz| B[Blinds]
+    R2 <-->|433 MHz| B
+```
+
+## Status
+
+| Part | Status |
+| --- | --- |
+| Hub firmware and Dooya Local integration | In daily use: 18 blinds on 2 hubs, ESPHome 2026.12, Home Assistant 2026.12 |
+| Controller V5 carrier board | Built, in use |
+| Radio boards | Validated: DD7006-RF V1.1 (green, CMT2300A) and DD7002B-RF V1.1 (blue, Si4460) |
+| Motors | Validated: DM25LEUS (roller) and WM24LEUZ (honeycomb) |
+| Learn-mode module for the motor end cap | Designed, not built yet; see the [Roadmap](docs/ROADMAP.md) |
+
+How this was checked is in [Validation](docs/VALIDATION.md).
+
+## Features
+
+- **Open, close, stop, position and favorite**, with live position updates.
+- **Pairing from Home Assistant**, with a wizard for the name, the area and a second hub.
+- **Top, bottom and favorite limits** set from Home Assistant, confirmed by the motor.
+- **Telemetry the motor reports itself:** battery %, voltage, signal per hub, limit state, last seen.
+- **Problem alerts:** obstacle, power supply, motor fault, stops short, battery too low to open, pairing mismatch.
+- **One or two hubs per blind.** With two, commands use the better one and fail over to the other in seconds.
+- **Safe pairing:** a motor is linked to a blind only after its status proves it is the same motor.
+- **Stable identity:** a re-pair keeps the same device, entity IDs, history and Matter tile.
+- **Google Home, Apple Home and Homey** through a Matter bridge.
+
+## Repository layout
+
+| Path | What it is |
+| --- | --- |
+| [`components/dooya_j3/`](components/dooya_j3) | ESPHome external component: the radio bridge (C++ and Python schema) |
+| [`esphome/dooya-controller.yaml`](esphome/dooya-controller.yaml) | Hub configuration (one file per hub, only the name differs) |
+| [`esphome/secrets.example.yaml`](esphome/secrets.example.yaml) | Template for the secrets the YAML expects |
+| [`custom_components/dooya_local/`](custom_components/dooya_local) | The Home Assistant integration |
+| [`hardware/controller-v5/`](hardware/controller-v5) | Carrier board: KiCad project, Gerbers, BOM, schematic, 3D-printed enclosure |
+| [`tests/`](tests) | Offline tests of the pairing, merge, battery and limit rules (run in CI) |
+| [`tools/`](tools) | PC tools for listening to and querying the J3 link |
+| [`docs/`](docs) | Full documentation (below) |
+
+## Documentation
+
+| Document | Contents |
+| --- | --- |
+| [Architecture](docs/ARCHITECTURE.md) | The layers, who owns what, a command from start to finish, routing and failover, pairing safety |
+| [Hardware](docs/HARDWARE.md) | Parts, the radio boards, J3 pinout, wiring, antennas, carrier board and enclosure |
+| [Protocol](docs/PROTOCOL.md) | The J3 serial protocol: framing, commands, replies, status bytes, error codes |
+| [Firmware](docs/FIRMWARE.md) | Inside `dooya_j3`: queue, retries, polling, limit setup, pairing, safety rules |
+| [Home Assistant](docs/HOME_ASSISTANT.md) | Entities, wizard, actions, alerts, Matter |
+| [Installation](docs/INSTALLATION.md) | Step by step: build, flash, install, pair, set limits, add a second hub |
+| [Operations](docs/OPERATIONS.md) | Everyday tasks, updates, backups, troubleshooting, going back to stock |
+| [PC tools](docs/TOOLS.md) | Capturing and querying J3 from a PC |
+| [Validation](docs/VALIDATION.md) | What was tested, how, and the results |
+| [Roadmap](docs/ROADMAP.md) | What is planned, and what is still unknown |
+| [Changelog](docs/CHANGELOG.md) | How the project got here |
+
+## Quick start
+
+1. Take the radio board out of a stock Dooya hub and build the hub in [Hardware](docs/HARDWARE.md).
+2. Flash [`esphome/dooya-controller.yaml`](esphome/dooya-controller.yaml) and add the hub to Home Assistant through
+   ESPHome, with **Allow the device to perform Home Assistant actions** turned on.
+3. Copy `custom_components/dooya_local` to `/config/custom_components/`, restart, and add **Dooya Local**.
+4. Open **Dooya Local → Configure → Pair a new blind** and press **P twice** on the blind's remote.
+
+Full steps, with the checks for each one, are in [Installation](docs/INSTALLATION.md).
+
+## Compatibility
+
+| Item | Status |
+| --- | --- |
+| Dooya hubs with a DD7006-RF or DD7002B-RF radio board (firmware `B34`) | Validated |
+| Other Dooya hubs with a separate radio board | May work. Send `!BR1v?;` first (see [PC tools](docs/TOOLS.md)): the answer should start with `!BR1v` |
+| DM25LEUS and WM24LEUZ motors | Validated |
+| Other Dooya two-way 433 MHz motors | Expected to work: the radio board handles the motor side |
+| One-way (receive-only) motors | Not supported; untested |
+
+If you want to keep the stock hub as it is and only need movement, use Home Assistant's built-in
+[Motionblinds](https://www.home-assistant.io/integrations/motion_blinds/) integration instead. It does not pair
+blinds or set limits.
+
+## Safety
+
+- A blind in limit setup ignores its old limits. Stay next to it and keep **Stop** within reach.
+- The hub never sends the radio board's wipe command, which would erase every pairing.
+- Work on the hub unpowered, and use one power source at a time.
+
+This is an independent hobby project, not affiliated with or endorsed by Dooya or any blind brand. It talks to the
+radio board through the serial port the stock hub uses, and contains no vendor firmware. Use at your own risk.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
