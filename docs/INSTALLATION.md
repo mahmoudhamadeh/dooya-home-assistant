@@ -5,7 +5,8 @@ works. A second hub can be added at any time; see [Two controllers](TWO_CONTROLL
 
 ## 1. Before you start
 
-- A stock Dooya hub whose radio board you can reuse, and the parts in [Hardware](HARDWARE.md#bill-of-materials).
+- A [stock Dooya hub](STOCK_HUB.md) whose radio board you can reuse, and the parts in [Hardware](HARDWARE.md#bill-of-materials).
+- A soldering iron, solder wick or a solder pump, and a multimeter.
 - Home Assistant with the **ESPHome** integration, and ESPHome (the Device Builder add-on or the command line).
 - The **remote** of each blind, or access to the button on the motor. Pairing always needs one of them.
 - Note each blind's current limits and favorite, in case you need to set them again.
@@ -16,7 +17,8 @@ works. A second hub can be added at any time; see [Two controllers](TWO_CONTROLL
 
 ## 2. Build the hub
 
-1. Unplug the stock hub, open it, and lift the radio board off the main board.
+1. Take the radio board out of the stock hub. It is soldered in; follow
+   [Take the radio board out](STOCK_HUB.md#take-the-radio-board-out).
 2. Assemble the [Controller V5 board](../hardware/controller-v5#assembly), or wire the circuit in
    [Hardware](HARDWARE.md#wiring) by hand.
 3. Connect the 433 MHz antenna.

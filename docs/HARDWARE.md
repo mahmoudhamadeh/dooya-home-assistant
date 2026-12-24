@@ -5,7 +5,7 @@ One hub is a stock Dooya radio board, a XIAO ESP32-C6 and a few passive parts. U
 
 ## The radio board
 
-It comes out of a stock Dooya hub, where it plugs into the main board through a 6-pin header. It keeps its original
+It comes out of a [stock Dooya hub](STOCK_HUB.md), where it is soldered to the main board through a 6-pin header. It keeps its original
 firmware and is not modified.
 
 | | DD7006-RF V1.1 | DD7002B-RF V1.1 |
@@ -48,7 +48,7 @@ Before powering up, use a meter to check that `GND` on `J3` reaches the radio bo
 
 | Part | Qty | Notes |
 | --- | --- | --- |
-| Stock Dooya hub | 1 | For its radio board |
+| [Stock Dooya hub](STOCK_HUB.md), DD7006 or DD7002B | 1 | For its radio board |
 | Seeed XIAO ESP32-C6 | 1 | Runs ESPHome |
 | 433 MHz antenna with SMA plug | 1 | On the radio board's `ANT` pin |
 | 2.4 GHz antenna with U.FL plug | 1 | Optional. Gained 14 and 23 dB on the two validated hubs |

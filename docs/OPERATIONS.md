@@ -87,7 +87,7 @@ The cause is not known yet; see [Open questions](ROADMAP.md#open-questions).
 
 ## Going back to stock
 
-1. Put the radio board back on the hub's original main board.
+1. Solder the radio board back onto the hub's original main board.
 2. Set the hub up again in the vendor app and pair each blind there.
 
 The motors keep their limits.

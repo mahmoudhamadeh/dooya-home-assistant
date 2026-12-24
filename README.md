@@ -26,6 +26,13 @@ flowchart TB
 **Start with one hub.** It has every blind feature: movement, pairing, limits, battery and alerts. A second hub is
 optional and adds range and a backup; see [Two controllers](docs/TWO_CONTROLLERS.md).
 
+## Do you have the right hub?
+
+Dooya makes the hub, and blind brands sell it under many names: **P-Box**, **Smart Link Pro**, **Connector Bridge** and
+others, from sellers such as SmartWings, Zemismart and Yoolax. Look for model **DD7006** or **DD7002B** on its label.
+[The stock hub](docs/STOCK_HUB.md) shows how to recognise yours, what is inside, and how to take out the one part this
+project reuses, the radio board:
+
 | Stock radio board, green | Stock radio board, blue |
 | --- | --- |
 | <img src="docs/images/radio-board-green.jpg" width="380" alt="Green DD7006-RF radio board"> | <img src="docs/images/radio-board-blue.jpg" width="380" alt="Blue DD7002B-RF radio board"> |
@@ -74,6 +81,7 @@ How this was checked is in [Validation](docs/VALIDATION.md).
 
 | Document | Contents |
 | --- | --- |
+| [The stock hub](docs/STOCK_HUB.md) | Is your hub the right one? Names, models, what is inside, taking the radio board out |
 | [Architecture](docs/ARCHITECTURE.md) | The layers, who owns what, a command from start to finish, routing and failover, pairing safety |
 | [Hardware](docs/HARDWARE.md) | Parts, the radio boards, J3 pinout, wiring, antennas, carrier board and enclosure |
 | [Protocol](docs/PROTOCOL.md) | The J3 serial protocol: framing, commands, replies, status bytes, error codes |
@@ -89,7 +97,8 @@ How this was checked is in [Validation](docs/VALIDATION.md).
 
 ## Quick start (one hub)
 
-1. Take the radio board out of a stock Dooya hub and build the hub in [Hardware](docs/HARDWARE.md).
+1. [Take the radio board out](docs/STOCK_HUB.md#take-the-radio-board-out) of a stock Dooya hub and build the new hub in
+   [Hardware](docs/HARDWARE.md).
 2. Flash [`esphome/dooya-controller.yaml`](esphome/dooya-controller.yaml) and add the hub to Home Assistant through
    ESPHome, with **Allow the device to perform Home Assistant actions** turned on.
 3. Copy `custom_components/dooya_local` to `/config/custom_components/`, restart, and add **Dooya Local**.
