@@ -71,7 +71,7 @@ How this was checked is in [Validation](docs/VALIDATION.md).
 | Path | What it is |
 | --- | --- |
 | [`components/dooya_j3/`](components/dooya_j3) | ESPHome external component: the radio bridge (C++ and Python schema) |
-| [`esphome/dooya-controller.yaml`](esphome/dooya-controller.yaml) | Hub configuration. All a single hub needs |
+| [`esphome/dooya-controller-1.yaml`](esphome/dooya-controller-1.yaml) | Hub configuration. All a single hub needs |
 | [`esphome/dooya-controller-2.yaml`](esphome/dooya-controller-2.yaml) | Optional second hub: same firmware, different name |
 | [`esphome/secrets.example.yaml`](esphome/secrets.example.yaml) | Template for the secrets the YAML expects |
 | [`custom_components/dooya_local/`](custom_components/dooya_local) | The Home Assistant integration |
@@ -102,7 +102,7 @@ How this was checked is in [Validation](docs/VALIDATION.md).
 
 1. [Take the radio board out](docs/STOCK_HUB.md#take-the-radio-board-out) of a stock Dooya hub and build the new hub in
    [Hardware](docs/HARDWARE.md).
-2. Flash [`esphome/dooya-controller.yaml`](esphome/dooya-controller.yaml) and add the hub to Home Assistant through
+2. Flash [`esphome/dooya-controller-1.yaml`](esphome/dooya-controller-1.yaml) and add the hub to Home Assistant through
    ESPHome, with **Allow the device to perform Home Assistant actions** turned on.
 3. Copy `custom_components/dooya_local` to `/config/custom_components/`, restart, and add **Dooya Local**.
 4. Open **Dooya Local → Configure → Pair a new blind** and press **P twice** on the blind's remote.

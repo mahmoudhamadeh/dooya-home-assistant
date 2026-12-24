@@ -54,13 +54,13 @@ the second configuration is a few lines that reuse the first:
 
 | Controller | File |
 | --- | --- |
-| 1 | [`esphome/dooya-controller.yaml`](../esphome/dooya-controller.yaml) |
+| 1 | [`esphome/dooya-controller-1.yaml`](../esphome/dooya-controller-1.yaml) |
 | 2 | [`esphome/dooya-controller-2.yaml`](../esphome/dooya-controller-2.yaml) |
 
 ## Add the second controller
 
 1. Build it like the first ([Hardware](HARDWARE.md)). It needs its own stock radio board.
-2. Copy `dooya-controller-2.yaml` next to `dooya-controller.yaml` in your ESPHome folder. Set
+2. Copy `dooya-controller-2.yaml` next to `dooya-controller-1.yaml` in your ESPHome folder. Set
    `wifi_external_antenna` for this controller, then flash it over USB-C.
 3. Accept it in Home Assistant's ESPHome integration and turn on **Allow the device to perform Home Assistant actions**.
 4. **Add integration → Dooya Local** again and enter `dooya-controller-2`. It joins the existing entry.

@@ -35,7 +35,7 @@ works. A second hub can be added at any time; see [Two controllers](TWO_CONTROLL
    | From this repository | To |
    | --- | --- |
    | `components/dooya_j3/` | `my_components/dooya_j3/` |
-   | `esphome/dooya-controller.yaml` | `dooya-controller.yaml` |
+   | `esphome/dooya-controller-1.yaml` | `dooya-controller-1.yaml` |
 
 2. Add the entries of [`secrets.example.yaml`](../esphome/secrets.example.yaml) to your `secrets.yaml` and fill them
    in. Generate the API key [on this page](https://esphome.io/components/api).
