@@ -55,6 +55,7 @@ Before powering up, use a meter to check that `GND` on `J3` reaches the radio bo
 | 10 kΩ resistor | 1 | Pull-up on J3 `RX`, so the line idles high while the ESP32 boots |
 | 100 nF and 100 µF capacitors | 1 each | Across +3.3 V and GND, next to J3 |
 | USB-C supply, 5 V | 1 | Powers everything |
+| M2.3 × 10 mm pan-head self-tapping screws | 4 | For the [case](../hardware/controller-v5/README.md#screws). The stock hub's own case screws fit |
 
 The carrier board adds an SMA connector and jumpers; its exact parts are in
 [BOM.csv](../hardware/controller-v5/BOM.csv).
@@ -103,9 +104,12 @@ The 433 MHz feed is laid out for 50 Ω on **1.6 mm** board, so order that thickn
 
 ## Enclosure
 
-A 74 × 74 × 28 mm, three-part, screwless case for the carrier board: back tray, middle frame and front cap. It prints
-in PLA+ without supports. Files and assembly order are in
-[`hardware/controller-v5/`](../hardware/controller-v5#enclosure).
+<img src="images/enclosure-exploded.png" width="380" alt="Exploded view: front cover, controller board, wall base">
+
+A 75 × 73.3 × 24.6 mm case for the carrier board: a front cover and a flat wall base, closed by four small screws from
+the back. It prints in PLA+ and mounts on the wall with adhesive strips. The files, screw size, print settings and
+assembly are in [`hardware/controller-v5/`](../hardware/controller-v5#enclosure), along with a 3D model of the board for
+designing your own case.
 
 ## Status LED
 
