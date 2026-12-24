@@ -30,6 +30,9 @@ optional and adds range and a backup; see [Two controllers](docs/TWO_CONTROLLERS
 
 Dooya makes the hub, and blind brands sell it under many names: **P-Box**, **Smart Link Pro**, **Connector Bridge** and
 others, from sellers such as SmartWings, Zemismart and Yoolax. Look for model **DD7006** or **DD7002B** on its label.
+
+<img src="docs/images/stock-hub-dd7006.jpg" width="380" alt="A stock DD7006 hub: small white box with USB-C, Ethernet, light and button">
+
 [The stock hub](docs/STOCK_HUB.md) shows how to recognise yours, what is inside, and how to take out the one part this
 project reuses, the radio board:
 

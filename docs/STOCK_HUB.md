@@ -1,8 +1,12 @@
 # The stock hub
 
-This project reuses one part of a hub you may already own: the small box that connects Dooya two-way 433 MHz
+This project reuses one part of a hub you may already own: the small white box that connects Dooya two-way 433 MHz
 blinds to a phone app. Dooya makes it, and many blind brands sell it under their own names. This page helps you
 recognise yours and get the right part out of it.
+
+<img src="images/stock-hub-dd7006.jpg" width="460" alt="White DD7006 hub with USB-C, Ethernet, light and button labelled">
+
+*A stock DD7006. The brand's logo, if any, may differ.*
 
 ## Which hub do you have?
 
@@ -17,7 +21,7 @@ Go by the **model number on the label**, not the brand. One brand may sell sever
 | App | Connector / Connector+ | Connector |
 | Radio board inside | Green, DD7006-RF | Blue, DD7002B-RF |
 | This project | **Validated** | **Validated** |
-| Pictures of the outside | [SmartWings guide](https://cdn.shopify.com/s/files/1/0573/0215/5461/files/SmartWings_Smart-Link_Pro_Hub_Quick_Start_Guide.pdf), [iSmart Window](https://www.autoblinds.co.nz/product/dd7006-p-box-connector-bridge) | [Hurricane Shutters](https://hurricaneshutterswholesale.com/dooya-home-automation-smart-hub) |
+| More pictures of the outside | [SmartWings guide](https://cdn.shopify.com/s/files/1/0573/0215/5461/files/SmartWings_Smart-Link_Pro_Hub_Quick_Start_Guide.pdf), [iSmart Window](https://www.autoblinds.co.nz/product/dd7006-p-box-connector-bridge) | [Hurricane Shutters](https://hurricaneshutterswholesale.com/dooya-home-automation-smart-hub) |
 
 The board color comes from the hubs we opened. Yours may differ, so read the name printed on the board.
 
