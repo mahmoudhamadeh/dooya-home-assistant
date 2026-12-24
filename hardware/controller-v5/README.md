@@ -57,7 +57,7 @@ front cover. Their heads sit 2 mm below the surface, so the back stays flat for 
 | [`wall_base_print_ready.stl`](enclosure/wall_base_print_ready.stl) | Print this: wall base |
 | [`single_stem_test_coupon.stl`](enclosure/single_stem_test_coupon.stl) | Print this **first**: one corner of each part, to test your screws |
 | [`front_cover.step`](enclosure/front_cover.step), [`wall_base.step`](enclosure/wall_base.step) | For editing in a CAD program |
-| [`enclosure_parametric.scad`](enclosure/enclosure_parametric.scad) | OpenSCAD source |
+| [`enclosure_parametric.scad`](enclosure/enclosure_parametric.scad) | Editable OpenSCAD version of both parts |
 | [`reference_pcba.stl`](enclosure/reference_pcba.stl) | 3D model of the assembled board, for [your own case](#design-your-own-case). Not for printing |
 
 The case fits a XIAO soldered on its plain pin headers. For one on 8.5 mm female sockets, set `u1_option = "B"` in the
@@ -105,6 +105,20 @@ file and export the cover again.
 3. Put the wall base on with its **arrow pointing to the SMA connector**.
 4. Drive in the four screws by hand. Stop as soon as they are snug; more will strip the plastic.
 5. Check that a USB-C cable plugs in fully, then mount the case with adhesive strips.
+
+### Counterpoise wire
+
+Only if you fit the optional [counterpoise wire](../../docs/HARDWARE.md#counterpoise-wire-optional). The printed cover
+has no hole for it, so drill one **before** the board goes in.
+
+<img src="../../docs/images/counterpoise-hole.png" width="520" alt="USB-C side of the cover, with the drill position to the left of the USB-C opening">
+
+1. Drill a 2.5 mm hole in the USB-C side, **11 mm to the left of the opening's centre** and level with it. Farther left, the
+   drill hits the corner screw post. Drill slowly by hand,
+   so the plastic does not melt or split.
+2. Lead the wire from `SR_CP` to the left wall and along the groove inside it, then out through the hole. This keeps it
+   off the radio board and the XIAO.
+3. Let the rest hang straight out of the case, away from the antenna.
 
 ### Design your own case
 

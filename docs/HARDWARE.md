@@ -89,7 +89,7 @@ and build it is in [`hardware/controller-v5/`](../hardware/controller-v5).
 | `J_SLP` | Open | Would connect GPIO21 to `SLEEP`. Not needed |
 | `J_5V` | Empty | 5 V input as an alternative to USB-C. **Never use both at once** |
 | `J_DBG` | Empty | GND, J3 TX and J3 RX, for listening with the [PC tools](TOOLS.md) |
-| `TP_CP` / `SR_CP` | Empty | Optional 16.5 cm counterpoise wire for the 433 MHz antenna |
+| `TP_CP` / `SR_CP` | Empty | Optional [counterpoise wire](#counterpoise-wire-optional) for the 433 MHz antenna |
 
 The 433 MHz feed is laid out for 50 Ω on **1.6 mm** board, so order that thickness.
 
@@ -100,7 +100,24 @@ The 433 MHz feed is laid out for 50 Ω on **1.6 mm** board, so order that thickn
 - **Wi-Fi:** the XIAO has a built-in antenna and a U.FL socket. With an external antenna plugged in, set
   `wifi_external_antenna: ALWAYS_ON` in the YAML. Leave it `ALWAYS_OFF` otherwise, or Wi-Fi will be very weak.
 - **Placement matters most.** Moving the hub closer took the farthest blind from about -85 to -55 dBm.
+- **Counterpoise wire:** optional, see below.
 - Do not add an RF amplifier. It is not needed, and would break the radio rules the stock module meets.
+
+### Counterpoise wire (optional)
+
+A whip antenna needs a ground surface to work against, and a 66 mm board is small for 433 MHz. A wire on the board's
+`TP_CP` pad (ground) makes up for some of that. It is used on our controller, but its gain was not measured on its own.
+The controller also works without it.
+
+1. Cut about **17 cm** of insulated 20-22 AWG wire, a quarter wavelength at 433 MHz, and strip 3-4 mm at **one end only**.
+2. With the power off, thread the stripped end through the `SR_CP` hole, which holds the wire, and solder it to `TP_CP`
+   next to it. Do not solder it to the antenna pin.
+3. Lead it **away from the antenna**, toward the USB-C end and out of the case, and keep the part outside straight.
+   In the printed case, use the [drilled hole](../hardware/controller-v5/README.md#counterpoise-wire).
+4. Leave the free end insulated and connected to nothing.
+
+To see whether it helps, compare **RF signal** on the same blinds for a few hours with and without the wire. Single
+readings can differ by 10 dB.
 
 ## Enclosure
 
