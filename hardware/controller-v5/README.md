@@ -57,11 +57,25 @@ front cover. Their heads sit 2 mm below the surface, so the back stays flat for 
 | [`wall_base_print_ready.stl`](enclosure/wall_base_print_ready.stl) | Print this: wall base |
 | [`single_stem_test_coupon.stl`](enclosure/single_stem_test_coupon.stl) | Print this **first**: one corner of each part, to test your screws |
 | [`front_cover.step`](enclosure/front_cover.step), [`wall_base.step`](enclosure/wall_base.step) | For editing in a CAD program |
-| [`enclosure_parametric.scad`](enclosure/enclosure_parametric.scad) | Editable OpenSCAD version of both parts |
+| [`generate_enclosure.py`](enclosure/generate_enclosure.py) | **The source.** Makes all the STL and STEP files except the coupon |
+| [`generate_stem_coupon.py`](enclosure/generate_stem_coupon.py) | Makes the test coupon from the same model |
+| [`enclosure_parametric.scad`](enclosure/enclosure_parametric.scad) | The same two parts for OpenSCAD, if you prefer it |
+| [`full_assembly_with_pcba.step`](enclosure/full_assembly_with_pcba.step) | Case, board and screws together |
 | [`reference_pcba.stl`](enclosure/reference_pcba.stl) | 3D model of the assembled board, for [your own case](#design-your-own-case). Not for printing |
 
-The case fits a XIAO soldered on its plain pin headers. For one on 8.5 mm female sockets, set `u1_option = "B"` in the
-`.scad` file and export the cover again; that version has not been tested.
+The case fits a XIAO soldered on its plain pin headers. For one on 8.5 mm female sockets, set `u1_option="B"` in
+`main()` of `generate_enclosure.py` and run it. That version passes the script's fit check, but has not been printed.
+
+### Changing the case
+
+The dimensions are at the top of `generate_enclosure.py`, in `EnclosureParams`. After a change, run the script; it stops
+with an error if the case would touch the board:
+
+```bash
+pip install build123d==0.13.0 trimesh
+python generate_enclosure.py
+python generate_stem_coupon.py
+```
 
 ### Screws
 
@@ -94,8 +108,8 @@ screws longer than 10 mm or machine screws.
 Print the parts as they are oriented in the files. The 4 walls matter: they give the screws solid plastic to bite into.
 
 **Test the screw first.** Print the coupon, clamp a scrap of 1.6 mm board between the two pieces and drive one screw in.
-It should bite firmly and not split the post. If it is too tight or too loose, change `pilot_bore_d` in the `.scad`
-file and export the cover again.
+It should bite firmly and not split the post. If it is too tight or too loose, change `pilot_bore_dia` in
+`generate_enclosure.py`, then make the coupon again.
 
 ### Assembly
 
