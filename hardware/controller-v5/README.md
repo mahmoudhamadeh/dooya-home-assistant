@@ -123,13 +123,13 @@ It should bite firmly and not split the post. If it is too tight or too loose, c
 ### Counterpoise wire
 
 Only if you fit the optional [counterpoise wire](../../docs/HARDWARE.md#counterpoise-wire-optional). The printed cover
-has no hole for it, so drill one **before** the board goes in.
+has no hole for it on purpose, as most builds do not need the wire. Drill one **before** the board goes in.
 
 <img src="../../docs/images/counterpoise-hole.png" width="520" alt="USB-C side of the cover, with the drill position to the left of the USB-C opening">
 
-1. Drill a 2.5 mm hole in the USB-C side, **11 mm to the left of the opening's centre** and level with it. Farther left, the
-   drill hits the corner screw post. Drill slowly by hand,
-   so the plastic does not melt or split.
+1. Drill a 2.5 mm hole in the USB-C side. A good spot is about **11 mm to the left of the opening's centre** and level with
+   it: there the drill passes only through the wall. From about 13 mm it starts to touch the corner screw post. The exact
+   place does not matter to the wire. Go slowly, by hand or with a rotary tool at low speed, so the plastic does not melt.
 2. Lead the wire from `SR_CP` to the left wall and along the groove inside it, then out through the hole. This keeps it
    off the radio board and the XIAO.
 3. Let the rest hang straight out of the case, away from the antenna.

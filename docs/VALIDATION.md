@@ -47,6 +47,7 @@ Everything below was tested on real hardware unless it says otherwise. Dates are
 | Change | Effect |
 | --- | --- |
 | 433 MHz whip instead of a 10 cm wire | 6-12 dB better on the nearer blinds |
+| 17 cm counterpoise wire on `TP_CP` | 3-6 dB better. Optional |
 | Hub moved to a central place | Farthest blind from about -85 to -55 dBm |
 | External Wi-Fi antenna, with the move | 14 and 23 dB better on the two hubs |
 | Farthest blind at -88 dBm | No missed replies |

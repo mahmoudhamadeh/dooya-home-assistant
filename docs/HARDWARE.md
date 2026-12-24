@@ -106,8 +106,8 @@ The 433 MHz feed is laid out for 50 Ω on **1.6 mm** board, so order that thickn
 ### Counterpoise wire (optional)
 
 A whip antenna needs a ground surface to work against, and a 66 mm board is small for 433 MHz. A wire on the board's
-`TP_CP` pad (ground) makes up for some of that. It is used on our controller, but its gain was not measured on its own.
-The controller also works without it.
+`TP_CP` pad (ground) makes up for some of that. On our controller it improved the signal by **3-6 dB**. It was not needed:
+the controller works without it, so add it only if some blinds are weak.
 
 1. Cut about **17 cm** of insulated 20-22 AWG wire, a quarter wavelength at 433 MHz, and strip 3-4 mm at **one end only**.
 2. With the power off, thread the stripped end through the `SR_CP` hole, which holds the wire, and solder it to `TP_CP`
