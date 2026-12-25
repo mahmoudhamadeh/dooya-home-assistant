@@ -26,6 +26,21 @@ flowchart TB
 **Start with one hub.** It has every blind feature: movement, pairing, limits, battery and alerts. A second hub is
 optional and adds range and a backup; see [Two controllers](docs/TWO_CONTROLLERS.md).
 
+## Why does this exist?
+
+I have 18 motorized blinds at home, and most of them kept dying on me. Not the motors, the connection. Every so often a
+random blind would stop responding in the vendor's app, and the only fix was to delete it, pair it again and set it up
+from the start. Hold the button on the hub a little too long and it forgets **every** blind, so you get to do that for
+the whole house.
+
+Home Assistant's Motionblinds integration already moved the blinds locally, and it did that well. But the two jobs I
+kept having to repeat, pairing a blind and setting its limits, still sent me back to the app. Pairing even goes through
+the vendor's cloud, just to connect a blind to a box in the same house.
+
+I didn't want a better app. I wanted no app. The motors are fine and so is the radio inside the hub, so I kept both and
+replaced everything in between. Now pairing, limits, battery level and problem alerts are all in Home Assistant. When a
+blind misbehaves, I can see why instead of guessing. The remotes still work too.
+
 ## Do you have the right hub?
 
 Dooya makes the hub, and blind brands sell it under many names: **P-Box**, **Smart Link Pro**, **Connector Bridge** and
